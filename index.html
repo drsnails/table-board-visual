@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Table Board</title>
+		<link rel="stylesheet" href="css/style.css" />
+	</head>
+
+	<body onload="onInit()" class="dark">
+		<main class="app">
+			<header class="toolbar">
+				<div class="toolbar-top">
+					<div class="toolbar-title">
+						<h1 class="title">Table Board</h1>
+						<p class="size-label" id="size-label">8 × 8</p>
+					</div>
+
+					<div class="history-actions" role="group" aria-label="History">
+						<button
+							type="button"
+							id="undo-btn"
+							class="history-btn"
+							onclick="onUndo()"
+							disabled
+						>
+							Undo
+						</button>
+						<button
+							type="button"
+							id="redo-btn"
+							class="history-btn"
+							onclick="onRedo()"
+							disabled
+						>
+							Redo
+						</button>
+						<button
+							type="button"
+							id="clear-groups-btn"
+							class="history-btn"
+							onclick="onClearGroups()"
+							disabled
+						>
+							Clear
+						</button>
+					</div>
+				</div>
+
+				<div class="controls">
+					<div class="size-picker" role="group" aria-label="Board size">
+						<button
+							type="button"
+							class="size-btn"
+							data-size="2"
+							onclick="onSizeChange(2)"
+						>
+							2×2
+						</button>
+						<button
+							type="button"
+							class="size-btn"
+							data-size="4"
+							onclick="onSizeChange(4)"
+						>
+							4×4
+						</button>
+						<button
+							type="button"
+							class="size-btn is-active"
+							data-size="8"
+							onclick="onSizeChange(8)"
+						>
+							8×8
+						</button>
+						<button
+							type="button"
+							class="size-btn"
+							data-size="16"
+							onclick="onSizeChange(16)"
+						>
+							16×16
+						</button>
+					</div>
+
+					<div class="toggles">
+						<button
+							type="button"
+							id="pattern-toggle"
+							class="pattern-toggle"
+							aria-pressed="false"
+							onclick="onTogglePattern()"
+						>
+							<span class="toggle-track" aria-hidden="true">
+								<span class="toggle-thumb"></span>
+							</span>
+							<span class="toggle-text">Chess pattern</span>
+						</button>
+						<button
+							type="button"
+							id="group-color-toggle"
+							class="pattern-toggle is-on"
+							aria-pressed="true"
+							onclick="onToggleGroupColors()"
+						>
+							<span class="toggle-track" aria-hidden="true">
+								<span class="toggle-thumb"></span>
+							</span>
+							<span class="toggle-text">Group colors</span>
+						</button>
+					</div>
+				</div>
+
+				<div class="divider-control">
+					<span class="divider-header">Recursive lines</span>
+					<div class="stepper" role="group" aria-label="Recursive lines">
+						<button
+							type="button"
+							id="divider-minus"
+							class="stepper-btn"
+							onclick="onDividerStep(-1)"
+							aria-label="Fewer dividing lines"
+						>
+							−
+						</button>
+						<span id="divider-value">Off</span>
+						<button
+							type="button"
+							id="divider-plus"
+							class="stepper-btn"
+							onclick="onDividerStep(1)"
+							aria-label="More dividing lines"
+						>
+							+
+						</button>
+					</div>
+				</div>
+			</header>
+
+			<p class="hint">Drag to group · Double-tap to mark</p>
+
+			<section class="board-wrap" aria-label="Board">
+				<div class="board-frame">
+					<table class="board" id="board"></table>
+					<div class="dividers" id="dividers" aria-hidden="true"></div>
+				</div>
+			</section>
+		</main>
+
+		<script src="services/utils.js"></script>
+		<script src="main.js"></script>
+	</body>
+</html>
